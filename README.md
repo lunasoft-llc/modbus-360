@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="modbus360-banner.svg" alt="MODBUS 360 — Modbus TCP/RTU master, slave simulator and diagnostics" width="100%" />
+<img src="modbus360-banner.svg" alt="MODBUS 360: Modbus TCP/RTU master, slave simulator and diagnostics" width="100%" />
 
 **A cross-platform Modbus TCP/RTU master, slave simulator and diagnostics workbench for industrial engineers.**
 
@@ -18,10 +18,10 @@
 
 Commissioning PLCs, energy meters, drives and RTUs usually means juggling a polling tool, a simulator, a serial sniffer and a spreadsheet of register addresses. MODBUS 360 puts all of that into one desktop app:
 
-- **Master** — poll, decode, scale, chart and write registers on live devices.
-- **Slave / server** — simulate a device with realistic, changing values before the hardware arrives.
-- **Diagnostics** — raw frames, traffic sniffer, address scanner and Unit ID finder.
-- **AI register-map import** — turn a device's PDF manual into a ready-to-use register profile.
+- **Master**: poll, decode, scale, chart and write registers on live devices.
+- **Slave / server**: simulate a device with realistic, changing values before the hardware arrives.
+- **Diagnostics**: raw frames, traffic sniffer, address scanner and Unit ID finder.
+- **AI register-map import**: turn a device's PDF manual into a ready-to-use register profile.
 
 <img src="modbus360-architecture.svg" alt="MODBUS 360 polls field devices as a Master, serves a simulated device to a SCADA or HMI under test, and turns PDF manuals into register profiles" width="100%" />
 
@@ -38,7 +38,7 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 
 ### Polling and data decoding
 
-- Smart block polling — adjacent registers are read in a single request.
+- Smart block polling: adjacent registers are read in a single request.
 - Coils, Discrete Inputs, Holding Registers and Input Registers.
 - `Int16`, `UInt16`, `Int32`, `UInt32`, `Float`, `Double`, `Boolean`, `Hex`.
 - Word/byte order `ABCD`, `CDAB`, `BADC`, `DCBA`; raw hex shown next to the decoded value.
@@ -68,7 +68,7 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 
 ### AI register-map import from PDF
 
-Point MODBUS 360 at a device manual and it extracts the register table — address, name, data type, scale, unit and word order — into an editable JSON preview. Every row keeps its source page so you can check it against the manual before saving it as a **Master profile** or opening it directly in the **Slave simulator**.
+Point MODBUS 360 at a device manual and it extracts the register table (address, name, data type, scale, unit and word order) into an editable JSON preview. Every row keeps its source page so you can check it against the manual before saving it as a **Master profile** or opening it directly in the **Slave simulator**.
 
 <details>
 <summary>How it works and example map</summary>
