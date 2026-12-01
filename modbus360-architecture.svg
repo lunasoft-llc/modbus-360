@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="MODBUS 360 polls field devices as a Master, serves a simulated device to a SCADA or HMI under test as a Slave, and turns PDF manuals into register profiles for both.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="640" rx="18" fill="#0b0f19"/>
+
+  <g font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif">
+    <text x="40" y="50" font-size="22" font-weight="600" fill="#f8fafc">One tool for the whole commissioning bench</text>
+
+    <!-- App -->
+    <rect x="40" y="80" width="380" height="350" rx="14" fill="#111827" stroke="#f59e0b" stroke-opacity="0.7"/>
+    <text x="64" y="112" font-size="15" font-weight="700" letter-spacing="2" fill="#f59e0b">MODBUS 360</text>
+
+    <rect x="64" y="130" width="332" height="84" rx="10" fill="#161e2e" stroke="#2b3547"/>
+    <text x="84" y="164" font-size="20" font-weight="600" fill="#f8fafc">Master</text>
+    <text x="84" y="192" font-size="15" fill="#94a3b8">block polling · decode · scale · write</text>
+
+    <rect x="64" y="234" width="332" height="84" rx="10" fill="#161e2e" stroke="#2b3547"/>
+    <text x="84" y="268" font-size="20" font-weight="600" fill="#f8fafc">Slave simulator</text>
+    <text x="84" y="296" font-size="15" fill="#94a3b8">TCP/RTU server · simulated signals</text>
+
+    <rect x="64" y="338" width="332" height="72" rx="10" fill="#161e2e" stroke="#2b3547"/>
+    <text x="84" y="368" font-size="20" font-weight="600" fill="#f8fafc">Diagnostics</text>
+    <text x="84" y="394" font-size="15" fill="#94a3b8">raw frames · sniffer · address scanner</text>
+
+    <!-- Field devices -->
+    <rect x="860" y="100" width="300" height="114" rx="12" fill="#111827" stroke="#2b3547"/>
+    <text x="884" y="140" font-size="20" font-weight="600" fill="#f8fafc">Field devices</text>
+    <text x="884" y="168" font-size="15" fill="#94a3b8">PLC · energy meter · drive · RTU</text>
+    <text x="884" y="192" font-size="15" fill="#94a3b8">Unit ID 1–247</text>
+
+    <!-- SCADA under test -->
+    <rect x="860" y="234" width="300" height="84" rx="12" fill="#111827" stroke="#2b3547"/>
+    <text x="884" y="268" font-size="20" font-weight="600" fill="#f8fafc">SCADA / HMI under test</text>
+    <text x="884" y="296" font-size="15" fill="#94a3b8">your Modbus master</text>
+
+    <!-- Master <-> devices -->
+    <line x1="400" y1="172" x2="852" y2="172" stroke="#f59e0b" stroke-width="2.5" marker-start="url(#arrA)" marker-end="url(#arrA)"/>
+    <text x="628" y="160" text-anchor="middle" font-size="15" fill="#e2e8f0">read FC01–04 · write FC05/06/15/16</text>
+    <text x="628" y="196" text-anchor="middle" font-size="14" fill="#94a3b8">Modbus TCP · RTU serial · RTU over TCP</text>
+
+    <!-- SCADA -> Slave -->
+    <line x1="856" y1="276" x2="404" y2="276" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="628" y="264" text-anchor="middle" font-size="15" fill="#e2e8f0">polls and writes</text>
+    <text x="628" y="300" text-anchor="middle" font-size="14" fill="#94a3b8">test before the hardware arrives</text>
+
+    <!-- AI import pipeline -->
+    <line x1="40" y1="462" x2="1160" y2="462" stroke="#1f2937"/>
+    <text x="40" y="494" font-size="15" font-weight="700" letter-spacing="2" fill="#f59e0b">AI REGISTER-MAP IMPORT</text>
+
+    <rect x="40" y="516" width="190" height="84" rx="10" fill="#161e2e" stroke="#2b3547"/>
+    <text x="62" y="552" font-size="18" font-weight="600" fill="#f8fafc">PDF manual</text>
+    <text x="62" y="578" font-size="14" fill="#94a3b8">up to 20 MB</text>
+
+    <rect x="290" y="516" width="220" height="84" rx="10" fill="#161e2e" stroke="#2b3547"/>
+    <text x="312" y="552" font-size="18" font-weight="600" fill="#f8fafc">AI extraction</text>
+    <text x="312" y="578" font-size="14" fill="#94a3b8">OpenAI Responses API</text>
+
+    <rect x="570" y="516" width="230" height="84" rx="10" fill="#161e2e" stroke="#f59e0b" stroke-opacity="0.7"/>
+    <text x="592" y="552" font-size="18" font-weight="600" fill="#f8fafc">Register map</text>
+    <text x="592" y="578" font-size="14" fill="#94a3b8">editable JSON · source page</text>
+
+    <rect x="880" y="500" width="280" height="50" rx="10" fill="#161e2e" stroke="#2b3547"/>
+    <text x="902" y="531" font-size="16" fill="#f8fafc">Master device profile</text>
+    <rect x="880" y="566" width="280" height="50" rx="10" fill="#161e2e" stroke="#2b3547"/>
+    <text x="902" y="597" font-size="16" fill="#f8fafc">.m360slave simulator profile</text>
+
+    <line x1="230" y1="558" x2="282" y2="558" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="510" y1="558" x2="562" y2="558" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M800 548 C 840 548, 840 525, 872 525" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M800 568 C 840 568, 840 591, 872 591" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="836" y="506" text-anchor="middle" font-size="13" fill="#94a3b8">save</text>
+  </g>
+</svg>

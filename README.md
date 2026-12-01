@@ -1,8 +1,6 @@
 <div align="center">
 
-![MODBUS 360 — Industrial Modbus Client](header.png)
-
-# MODBUS 360
+<img src="modbus360-banner.svg" alt="MODBUS 360 — Modbus TCP/RTU master, slave simulator and diagnostics" width="100%" />
 
 **A cross-platform Modbus TCP/RTU master, slave simulator and diagnostics workbench for industrial engineers.**
 
@@ -24,6 +22,8 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 - **Slave / server** — simulate a device with realistic, changing values before the hardware arrives.
 - **Diagnostics** — raw frames, traffic sniffer, address scanner and Unit ID finder.
 - **AI register-map import** — turn a device's PDF manual into a ready-to-use register profile.
+
+<img src="modbus360-architecture.svg" alt="MODBUS 360 polls field devices as a Master, serves a simulated device to a SCADA or HMI under test, and turns PDF manuals into register profiles" width="100%" />
 
 ## Features
 

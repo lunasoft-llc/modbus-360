@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="MODBUS 360 — Modbus TCP/RTU master, slave simulator and diagnostics tool by LUNASOFT">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1a2233" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b0f19" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#0b0f19" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#0b0f19" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="360" rx="20" fill="#0b0f19"/>
+  <rect width="1280" height="360" rx="20" fill="url(#grid)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#fade)"/>
+  <rect x="0" y="0" width="8" height="360" rx="4" fill="#f59e0b"/>
+
+  <g font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif">
+    <text x="72" y="98" font-size="17" font-weight="600" letter-spacing="3" fill="#f59e0b">LUNASOFT INDUSTRIAL SYSTEMS</text>
+    <text x="70" y="168" font-size="72" font-weight="700" fill="#f8fafc">MODBUS 360</text>
+    <text x="72" y="214" font-size="26" fill="#cbd5e1">Master · Slave simulator · Diagnostics</text>
+
+    <g font-size="17" fill="#e2e8f0">
+      <rect x="72" y="250" width="128" height="38" rx="19" fill="#161e2e" stroke="#2b3547"/>
+      <text x="136" y="275" text-anchor="middle">Modbus TCP</text>
+      <rect x="212" y="250" width="64" height="38" rx="19" fill="#161e2e" stroke="#2b3547"/>
+      <text x="244" y="275" text-anchor="middle">RTU</text>
+      <rect x="288" y="250" width="150" height="38" rx="19" fill="#161e2e" stroke="#2b3547"/>
+      <text x="363" y="275" text-anchor="middle">RTU over TCP</text>
+      <rect x="450" y="250" width="252" height="38" rx="19" fill="#161e2e" stroke="#2b3547"/>
+      <text x="576" y="275" text-anchor="middle">Windows · Linux · macOS</text>
+    </g>
+  </g>
+
+  <g font-family="'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="18">
+    <rect x="780" y="56" width="440" height="248" rx="14" fill="#111827" stroke="#263043"/>
+    <text x="808" y="96" fill="#64748b" font-size="15" letter-spacing="1">ADDR</text>
+    <text x="908" y="96" fill="#64748b" font-size="15" letter-spacing="1">RAW</text>
+    <text x="1040" y="96" fill="#64748b" font-size="15" letter-spacing="1">VALUE</text>
+    <line x1="800" y1="110" x2="1200" y2="110" stroke="#263043"/>
+
+    <rect x="796" y="120" width="408" height="34" rx="6" fill="#f59e0b" fill-opacity="0.10"/>
+    <rect x="796" y="120" width="4" height="34" rx="2" fill="#f59e0b"/>
+    <text x="808" y="143" fill="#e2e8f0">40001</text>
+    <text x="908" y="143" fill="#94a3b8">0x08FC</text>
+    <text x="1040" y="143" fill="#fbbf24">230.0 V</text>
+
+    <text x="808" y="181" fill="#e2e8f0">40002</text>
+    <text x="908" y="181" fill="#94a3b8">0x0145</text>
+    <text x="1040" y="181" fill="#e2e8f0">32.5 A</text>
+
+    <text x="808" y="217" fill="#e2e8f0">40003</text>
+    <text x="908" y="217" fill="#94a3b8">0x01F4</text>
+    <text x="1040" y="217" fill="#e2e8f0">50.0 Hz</text>
+
+    <text x="808" y="253" fill="#e2e8f0">40005</text>
+    <text x="908" y="253" fill="#94a3b8">0x3F7A</text>
+    <text x="1040" y="253" fill="#e2e8f0">0.98 PF</text>
+
+    <text x="808" y="289" fill="#e2e8f0">40007</text>
+    <text x="908" y="289" fill="#94a3b8">0x1A2B</text>
+    <text x="1040" y="289" fill="#e2e8f0">6699 kWh</text>
+  </g>
+</svg>
