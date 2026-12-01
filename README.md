@@ -7,7 +7,6 @@
 **A cross-platform Modbus TCP/RTU master, slave simulator and diagnostics workbench for industrial engineers.**
 
 [![Latest release](https://img.shields.io/github/v/release/lunasoft-llc/modbus-360?style=for-the-badge&label=release&color=2563eb)](https://github.com/lunasoft-llc/modbus-360/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/lunasoft-llc/modbus-360/total?style=for-the-badge&color=16a34a)](https://github.com/lunasoft-llc/modbus-360/releases)
 [![Platforms](https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20macOS-555?style=for-the-badge)](https://github.com/lunasoft-llc/modbus-360/releases/latest)
 [![.NET 9](https://img.shields.io/badge/.NET%209-Avalonia-7c3aed?style=for-the-badge)](https://dotnet.microsoft.com/)
 
