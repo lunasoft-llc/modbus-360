@@ -1,38 +1,85 @@
-# MODBUS 360 — Industrial Modbus Client
+<div align="center">
 
-![MODBUS360 Header](header.png)
+![MODBUS 360 — Industrial Modbus Client](header.png)
 
-[![Version](https://img.shields.io/badge/version-1.2.13-blue?style=for-the-badge)](https://github.com/lunasoft-llc/modbus-360/releases)
-[![.NET](https://img.shields.io/badge/.NET-9.0-purple?style=for-the-badge)](https://dotnet.microsoft.com/download)
-[![Platform](https://img.shields.io/badge/platform-Windows%20|%20Linux%20|%20macOS-brightgreen?style=for-the-badge)](https://github.com/lunasoft-llc/modbus-360/releases)
+# MODBUS 360
 
-MODBUS 360 is a cross-platform tool for monitoring, testing, visualizing, and controlling Modbus devices.
+**A cross-platform Modbus TCP/RTU master, slave simulator and diagnostics workbench for industrial engineers.**
 
-## Key features
+[![Latest release](https://img.shields.io/github/v/release/lunasoft-llc/modbus-360?style=for-the-badge&label=release&color=2563eb)](https://github.com/lunasoft-llc/modbus-360/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/lunasoft-llc/modbus-360/total?style=for-the-badge&color=16a34a)](https://github.com/lunasoft-llc/modbus-360/releases)
+[![Platforms](https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20macOS-555?style=for-the-badge)](https://github.com/lunasoft-llc/modbus-360/releases/latest)
+[![.NET 9](https://img.shields.io/badge/.NET%209-Avalonia-7c3aed?style=for-the-badge)](https://dotnet.microsoft.com/)
 
-### Connections and sessions
+[**Download**](https://github.com/lunasoft-llc/modbus-360/releases/latest) · [Features](#features) · [Install](#install) · [LUNASOFT](https://lunasoft.az)
 
-- Modbus TCP/IP, Modbus RTU (serial), and Modbus RTU over TCP.
-- Parallel, isolated device sessions through **New Session**.
-- Editable IP history with recently used addresses shown first.
-- Automatic restoration of the last successful connection:
-  - transport, IP address, and port;
-  - COM port and baud rate;
-  - data bits, parity, stop bits, and flow control;
-  - Unit ID, connection timeout, and poll interval.
-- Automatic system COM-port discovery with manual entry support.
-- Configurable TCP connection timeout and polling interval.
+</div>
 
-> Modbus ASCII and Modbus UDP are not currently supported.
+---
 
-### Import a device register map from PDF
+## Why MODBUS 360
 
-1. In the Master toolbar, click **Profiles** next to **Connection**, then click **Import register map** at the bottom left of the dialog.
-2. Enter an OpenAI API key in the dialog or set `OPENAI_API_KEY` before launching Modbus360. The selected PDF (up to 20 MB) is sent to the OpenAI Responses API. The default model is `gpt-4.1-mini`; set `MODBUS360_OPENAI_MODEL` to use another model that supports PDF input and JSON output.
-3. Compare the editable JSON with the manual, including the source page, original address, zero-based PDU offset, register table, type, scale, and word order. Resolve any warnings before saving. Large manuals can be split to the relevant register pages.
-4. Select **Save Master** to add the map to Device Profiles. Load it while disconnected and set the actual TCP or serial connection details before reading the device. Select **Save and open Slave** to save a `.m360slave` file and open it in the simulator. The simulator starts when you press Start.
+Commissioning PLCs, energy meters, drives and RTUs usually means juggling a polling tool, a simulator, a serial sniffer and a spreadsheet of register addresses. MODBUS 360 puts all of that into one desktop app:
 
-You can also paste an existing JSON map into the preview with no API call. Example:
+- **Master** — poll, decode, scale, chart and write registers on live devices.
+- **Slave / server** — simulate a device with realistic, changing values before the hardware arrives.
+- **Diagnostics** — raw frames, traffic sniffer, address scanner and Unit ID finder.
+- **AI register-map import** — turn a device's PDF manual into a ready-to-use register profile.
+
+## Features
+
+### Connectivity
+
+| | |
+|---|---|
+| Transports | Modbus TCP/IP, Modbus RTU (serial), Modbus RTU over TCP |
+| Sessions | Multiple parallel, isolated device sessions |
+| Serial | Auto COM-port discovery, baud rate, data bits, parity, stop bits, flow control |
+| Recall | Last working connection and per-IP register layouts are restored automatically |
+
+### Polling and data decoding
+
+- Smart block polling — adjacent registers are read in a single request.
+- Coils, Discrete Inputs, Holding Registers and Input Registers.
+- `Int16`, `UInt16`, `Int32`, `UInt32`, `Float`, `Double`, `Boolean`, `Hex`.
+- Word/byte order `ABCD`, `CDAB`, `BADC`, `DCBA`; raw hex shown next to the decoded value.
+- Scaling: `value = raw × multiplier + offset`, with engineering units.
+- Writes with FC05, FC06, FC15, FC16; FC23 read/write multiple registers.
+
+### Slave simulator
+
+- Modbus TCP and RTU server with all four register tables.
+- Per-register simulation: manual, count up, alternate, random.
+- Float32 random signals and a **three-phase power meter simulation** (voltage, current, power factor, frequency, active power and an accumulating energy counter).
+- Paste address/value columns straight from Excel.
+- Live client count, master-write synchronisation and request log.
+- Save the whole device as a reusable `.m360slave` profile.
+
+### Diagnostics
+
+- **Test Center** for raw Modbus TCP frames (MBAP + PDU) with validation and TX/RX view.
+- Traffic sniffer with CSV export.
+- Address scanner and Unit ID device finder.
+- Real-time charts and connection performance metrics.
+
+### Dashboards
+
+- Drag-and-drop dashboards with live values and write buttons.
+- Grid snapping, named layouts and `.m360` import/export.
+
+### AI register-map import from PDF
+
+Point MODBUS 360 at a device manual and it extracts the register table — address, name, data type, scale, unit and word order — into an editable JSON preview. Every row keeps its source page so you can check it against the manual before saving it as a **Master profile** or opening it directly in the **Slave simulator**.
+
+<details>
+<summary>How it works and example map</summary>
+
+1. In the Master toolbar open **Profiles → Import register map**.
+2. Enter an OpenAI API key or set `OPENAI_API_KEY`. The PDF (up to 20 MB) is sent to the OpenAI Responses API. Default model: `gpt-4.1-mini`; override with `MODBUS360_OPENAI_MODEL`.
+3. Review the JSON and resolve warnings. Large manuals can be split to the register pages.
+4. **Save Master** to add it to Device Profiles, or **Save and open Slave** to simulate it.
+
+You can also paste an existing JSON map without any API call:
 
 ```json
 {
@@ -54,74 +101,26 @@ You can also paste an existing JSON map into the preview with no API call. Examp
 }
 ```
 
-Addresses are zero-based. Supported tables are `Coil`, `DiscreteInput`, `HoldingRegister`, and `InputRegister`. Bit rows use `Boolean`. Word rows support `Int16`, `Uint16`, `Int32`, `Uint32`, `Float`, `Boolean`, and `Hex`. For two-word rows, specify the wire byte order as `ABCD`, `BADC`, `CDAB`, or `DCBA`. Import translates this to the existing Master profile's conversion setting. Supply initial words in wire order. Omitted initial words simulate zero. Each Master row can span two Slave words. Overlaps and unresolved fields required for decoding must be corrected before saving.
+Addresses are zero-based. Two-word values use wire byte order `ABCD`, `BADC`, `CDAB` or `DCBA`.
 
-### Register polling
+</details>
 
-- Smart contiguous block polling: adjacent registers are read in a single Modbus request.
-- Correct word counts for 16-bit, 32-bit, float, and double values.
-- Holding Registers, Input Registers, Coils, and Discrete Inputs.
-- On first connection to a new IP, addresses `0–9` are created automatically.
-- Register configuration is stored per IP and restored on the next connection.
-- Editable address, name, register type, data type, multiplier, offset, and unit.
-- Single and multiple register/coil writes using FC05, FC06, FC15, and FC16.
-- FC23 Read/Write Multiple Registers support in the service layer.
-- Correct Modbus Big Endian handling for RTU and RTU-over-TCP.
+> Modbus ASCII and Modbus UDP are not currently supported.
 
-### Data representation
+## Install
 
-- Int16, UInt16, Int32, UInt32, Float, Double, Boolean, and Hex.
-- Scaling formula: `Scaled Value = (Raw Value × Multiplier) + Offset`.
-- Configurable byte/word order: ABCD, CDAB, BADC, and DCBA.
-- Raw hexadecimal and converted values displayed together.
+Download from the [latest release](https://github.com/lunasoft-llc/modbus-360/releases/latest). Each release ships a `checksums.txt` for SHA-256 verification.
 
-### Test and diagnostics
+| Platform | Package | Notes |
+|---|---|---|
+| **Windows** | `Modbus360_Setup_v*.exe` or `Modbus360-Windows-v*.zip` | Installer adds *Modbus360 Master* and *Modbus360 Slave* shortcuts. Portable: run `Modbus360.exe`, or `Modbus360.exe --slave` for the simulator. |
+| **Linux** | `Modbus360-Linux-v*.zip` | Self-contained. Keep executable permissions when extracting. |
+| **macOS** (Apple Silicon) | `Modbus360-macOS-Apple-Silicon-v*.dmg` / `.zip` | Self-contained `.app`. Intel Macs are not supported. |
 
-- Raw Modbus TCP **Test Center** for complete MBAP + PDU hexadecimal frames.
-- MBAP length and hexadecimal input validation.
-- TX/RX response display with configurable timeout.
-- Traffic sniffer and CSV logging/export.
-- Address Scanner and Unit ID Device Finder.
-- Quick Write commands.
-- Real-time charts and connection performance information.
+<details>
+<summary>macOS: app blocked by Gatekeeper</summary>
 
-### Dashboard and server mode
-
-- Custom dashboards with live values and write-action buttons.
-- Drag, resize, grid snap, named layouts, and `.m360` import/export.
-- Modbus TCP and RTU slave/server modes with Coils, Discrete Inputs, Input Registers, and Holding Registers.
-- Live client count, write synchronization, and server traffic log.
-- Click a **Value** cell to enter a decimal register word from 0 to 65535. Press Enter or leave the field to apply it. Select **Manual** to keep your test value.
-- A Slave profile can set `float32Simulations` entries with the word table (`2` for Input Registers or `3` for Holding Registers), zero-based first word `address`, `mode: "Random"`, `minimum`, `maximum`, `intervalMs`, and `decimalPlaces`. Both words must exist and have `simulationMode: 0`. The simulator updates both words together in most-significant-word-first order.
-- A profile can also configure `threePhaseSimulation` with three voltage and current register addresses, ranges and an update interval. It writes the phase values, power factor, frequency, and total active power as Float32, and accumulates imported energy in an Int64 Wh counter. Addresses are zero-based and register words are most-significant first.
-- **Save profile** stores the transport settings, Unit ID, and all four tables' current values in a reusable `.m360slave` file. Stop the server before opening a profile.
-- Double-click a register's **Name** to label it. Select a row to set its simulation to **Manual**, **Count up**, **Alternate**, or **Random**. Automatic modes run while the server is active, using the row's interval and range. Bit tables use 0 and 1. Profiles retain names and simulation settings.
-- Switch between register tables from the table header. Word tables show decimal and hex values, and bit tables use a state checkbox. The simulation editor shows the selected register's address and name.
-- **Paste registers** imports two Excel columns, address and value, into the selected table. Addresses and values accept decimal or `0x` hexadecimal. The server supports imported addresses from 0 to 65534. Bit tables accept 0 or 1. Existing addresses are updated and new addresses are added.
-- The slave log shows the Unit ID, function code, address, and quantity for supported requests, plus changes made by master writes.
-
-## Installation
-
-### Windows
-
-Download the latest installer or portable ZIP from [GitHub Releases](https://github.com/lunasoft-llc/modbus-360/releases).
-
-The installer adds **Modbus360 Master** and **Modbus360 Slave** to both the Start menu and the desktop. For the portable build, run `Modbus360.exe` to open Master or `Modbus360.exe --slave` to open Slave Server directly.
-
-### Linux
-
-Download the self-contained Linux archive from GitHub Releases. Preserve executable permissions when extracting.
-
-### macOS
-
-Apple Silicon (M1/M2/M3/M4) Macs are supported. Intel Macs are not.
-
-- `Modbus360-macOS-Apple-Silicon-*.dmg`
-- `Modbus360-macOS-Apple-Silicon-*.zip`
-
-The ZIP files contain the complete `Modbus360.app` bundle. No separate .NET runtime is required.
-
-To install from a DMG, drag `Modbus360.app` to Applications. Current packages are ad-hoc signed but not Apple-notarized. If Gatekeeper blocks the first launch:
+Packages are ad-hoc signed but not notarized. After dragging the app to Applications:
 
 ```bash
 xattr -cr /Applications/Modbus360.app
@@ -129,41 +128,17 @@ xattr -cr /Applications/Modbus360.app
 
 Then Control-click the app and choose **Open**.
 
-Maintainers can package both architectures on macOS:
+</details>
 
-```bash
-chmod +x ./build-osx.sh
-./build-osx.sh --version 1.2.13 --output publish/osx
-```
+## Built with
 
-The **Build macOS App and DMG** GitHub Actions workflow generates the same DMG, ZIP, and SHA-256 artifacts. When `distribute.ps1` runs on Windows, it waits for the tag-triggered macOS workflow, downloads those artifacts, and includes them in the public distribution.
+.NET 9 · Avalonia UI 11 · CommunityToolkit.Mvvm · FluentModbus · LiveChartsCore
 
-## Build
-
-```bash
-dotnet restore MODBUS360.sln
-dotnet build MODBUS360.sln -c Release
-dotnet test MODBUS360.sln -c Release
-```
-
-Platform packaging scripts:
-
-- Windows: `build-win.ps1`
-- Linux: `build-linux.ps1`
-- macOS: `build-osx.sh`
-
-## Technology
-
-- .NET 9
-- Avalonia UI 11.3
-- CommunityToolkit.Mvvm
-- FluentModbus 5.3
-- LiveChartsCore 2
+This repository is the public distribution channel for MODBUS 360. Source code is maintained privately.
 
 ## Support
 
-Developed by [LUNASOFT INDUSTRIAL SYSTEMS](https://www.lunasoft.az), Baku, Azerbaijan.
-
-Email: [support@lunasoft.az](mailto:support@lunasoft.az)
+Developed by [LUNASOFT INDUSTRIAL SYSTEMS](https://lunasoft.az), Baku, Azerbaijan.
+Questions, bug reports and feature requests: [support@lunasoft.az](mailto:support@lunasoft.az).
 
 © 2024–2026 LUNASOFT INDUSTRIAL SYSTEMS. All rights reserved.
