@@ -21,7 +21,9 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 - **Master**: poll, decode, scale, chart and write registers on live devices.
 - **Slave / server**: simulate a device with realistic, changing values before the hardware arrives.
 - **Diagnostics**: raw frames, traffic sniffer, address scanner and Unit ID finder.
-- **AI register-map import**: turn a device's PDF manual into a ready-to-use register profile.
+- **Operator dashboard**: gauges, trends, status lamps and command buttons with alarm limits.
+- **AI register-map import**: turn a device's PDF manual into a ready-to-use register profile with OpenAI, DeepSeek or a local model.
+- **MCP server**: let AI agents such as Claude, Cursor or VS Code read your devices, with every write approved by you.
 
 <img src="modbus360-architecture.svg" alt="MODBUS 360 polls field devices as a Master, serves a simulated device to a SCADA or HMI under test, and turns PDF manuals into register profiles" width="100%" />
 
@@ -32,6 +34,7 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 | | |
 |---|---|
 | Transports | Modbus TCP/IP, Modbus RTU (serial), Modbus RTU over TCP |
+| Connections | Saved device profiles, transport settings and live link telemetry on one page |
 | Sessions | Multiple parallel, isolated device sessions |
 | Serial | Auto COM-port discovery, baud rate, data bits, parity, stop bits, flow control |
 | Recall | Last working connection and per-IP register layouts are restored automatically |
@@ -61,10 +64,18 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 - Address scanner and Unit ID device finder.
 - Real-time charts and connection performance metrics.
 
-### Dashboards
+### Operator dashboard
 
-- Drag-and-drop dashboards with live values and write buttons.
-- Grid snapping, named layouts and `.m360` import/export.
+- Value, gauge, trend, status lamp and command tiles.
+- Low/high alarm limits per tile, normal or wide tiles, named layouts.
+- Edit tiles in a side inspector; add any polled register from the Live Grid.
+
+### MCP server for AI agents
+
+- Turn it on in **Settings → MCP server**: a local endpoint (`http://localhost:3360/mcp`) protected by an access token.
+- Agents can read status, profiles and registers, add registers to the Live Grid and read the traffic log.
+- Writes are off by default; when enabled, each write waits for your approval in the app.
+- Ready-made setup for Claude Code and a JSON config for other MCP clients are on the same page.
 
 ### AI register-map import from PDF
 
@@ -73,10 +84,10 @@ Point MODBUS 360 at a device manual and it extracts the register table (address,
 <details>
 <summary>How it works and example map</summary>
 
-1. In the Master toolbar open **Profiles → Import register map**.
-2. Enter an OpenAI API key or set `OPENAI_API_KEY`. The PDF (up to 20 MB) is sent to the OpenAI Responses API. Default model: `gpt-4.1-mini`; override with `MODBUS360_OPENAI_MODEL`.
+1. Pick the AI provider in **Settings → AI provider** and save its key: **OpenAI** reads the PDF itself (scanned pages work), **DeepSeek** and **Custom (OpenAI-compatible)** such as Ollama receive text extracted on your computer.
+2. Open **Connections → Import register map** and choose the PDF (up to 20 MB).
 3. Review the JSON and resolve warnings. Large manuals can be split to the register pages.
-4. **Save Master** to add it to Device Profiles, or **Save and open Slave** to simulate it.
+4. **Save Master** to add it to the Connections profile list, or **Save and open Slave** to simulate it.
 
 You can also paste an existing JSON map without any API call:
 
