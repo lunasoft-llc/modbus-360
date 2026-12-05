@@ -8,7 +8,7 @@
 [![Platforms](https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20macOS-555?style=for-the-badge)](https://github.com/lunasoft-llc/modbus-360/releases/latest)
 [![.NET 9](https://img.shields.io/badge/.NET%209-Avalonia-7c3aed?style=for-the-badge)](https://dotnet.microsoft.com/)
 
-[**Download**](https://github.com/lunasoft-llc/modbus-360/releases/latest) · [Features](#features) · [Install](#install) · [LUNASOFT](https://lunasoft.az)
+[**Download**](https://github.com/lunasoft-llc/modbus-360/releases/latest) · [Website](https://lunasoft.az/en/products/modbus-360) · [Features](#features) · [Install](#install) · [Modbus testing guide](https://lunasoft.az/en/blog/how-to-test-a-modbus-device-tcp-rtu)
 
 </div>
 
@@ -116,6 +116,8 @@ Addresses are zero-based. Two-word values use wire byte order `ABCD`, `BADC`, `C
 </details>
 
 > Modbus ASCII and Modbus UDP are not currently supported.
+
+New to Modbus troubleshooting? Read [How to Test a Modbus Device: A Practical Guide to Modbus TCP and RTU](https://lunasoft.az/en/blog/how-to-test-a-modbus-device-tcp-rtu): register addressing, float byte order, exception codes and RS-485 wiring.
 
 ## Install
 
