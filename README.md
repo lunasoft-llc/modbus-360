@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="modbus360-banner.svg" alt="MODBUS 360: Modbus TCP/RTU master, slave simulator and diagnostics" width="100%" />
+<img src="modbus360-banner.svg" alt="MODBUS 360: Modbus TCP, RTU, ASCII, UDP and TLS master, slave simulator, diagnostics and field tools" width="100%" />
 
-**A cross-platform Modbus TCP/RTU master, slave simulator and diagnostics workbench for industrial engineers.**
+**A cross-platform Modbus TCP, RTU, ASCII, UDP and TLS master, slave simulator and diagnostics workbench for industrial engineers.**
 
 [![Latest release](https://img.shields.io/github/v/release/lunasoft-llc/modbus-360?style=for-the-badge&label=release&color=2563eb)](https://github.com/lunasoft-llc/modbus-360/releases/latest)
 [![Platforms](https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20macOS-555?style=for-the-badge)](https://github.com/lunasoft-llc/modbus-360/releases/latest)
