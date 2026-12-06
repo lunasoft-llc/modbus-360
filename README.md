@@ -20,10 +20,11 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 
 - **Master**: poll, decode, scale, chart and write registers on live devices.
 - **Slave / server**: simulate a device with realistic, changing values before the hardware arrives.
-- **Diagnostics**: raw frames, traffic sniffer, address scanner and Unit ID finder.
+- **Diagnostics**: raw frames, traffic sniffer, address scanner, Unit ID finder and device identification.
+- **Field tools**: a passive RS-485 bus sniffer, a TCP to RTU gateway and a data logger.
 - **Operator dashboard**: gauges, trends, status lamps and command buttons with alarm limits.
 - **AI register-map import**: turn a device's PDF manual into a ready-to-use register profile with OpenAI, DeepSeek or a local model.
-- **MCP server**: let AI agents such as Claude, Cursor or VS Code read your devices, with every write approved by you.
+- **MCP server**: let AI agents such as Claude, Cursor or VS Code work with your devices and the app's tools, with every write approved by you.
 
 <img src="modbus360-architecture.svg" alt="MODBUS 360 polls field devices as a Master, serves a simulated device to a SCADA or HMI under test, and turns PDF manuals into register profiles" width="100%" />
 
@@ -33,7 +34,8 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 
 | | |
 |---|---|
-| Transports | Modbus TCP/IP, Modbus RTU (serial), Modbus RTU over TCP, Modbus ASCII (serial) |
+| Transports | Modbus TCP/IP, Modbus RTU (serial), Modbus RTU over TCP, Modbus ASCII (serial), Modbus UDP, Modbus TLS on port 802 (Pro) |
+| Security | Modbus/TCP Security with self-signed device certificates, client certificates (`.pfx`) for mutual TLS and a certificate thumbprint display |
 | Connections | Saved device profiles, transport settings and live link telemetry on one page |
 | Sessions | Multiple parallel, isolated device sessions |
 | Serial | Auto COM-port discovery, baud rate, data bits, parity, stop bits, flow control |
@@ -50,19 +52,28 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 
 ### Slave simulator
 
-- Modbus TCP, RTU and ASCII server with all four register tables.
+- Modbus TCP, RTU, ASCII and UDP server with all four register tables, plus Modbus TLS (Pro) with a self-signed or `.pfx` certificate.
 - Per-register simulation: manual, count up, alternate, random.
 - Float32 random signals and a **three-phase power meter simulation** (voltage, current, power factor, frequency, active power and an accumulating energy counter).
 - Paste address/value columns straight from Excel.
 - Live client count, master-write synchronisation and request log.
+- Answers Read Device Identification (FC 43) with a vendor, product and revision you choose.
+- **Fault simulation (Pro)**: late replies, dropped replies, damaged frames or a forced exception code, to test how a master or SCADA copes with a misbehaving device.
+- Works on a shared RS-485 bus: replies from other slaves on the line are skipped.
 - Save the whole device as a reusable `.m360slave` profile.
 
 ### Diagnostics
 
-- **Test Center** for raw Modbus TCP frames (MBAP + PDU) with validation and TX/RX view.
+- **Test Center** for raw frames over Modbus TCP (MBAP + PDU) or on a serial port as RTU or ASCII: the CRC or LRC is added for you, and replies are shown raw, checked and decoded with the round-trip time.
 - Traffic sniffer with CSV export.
-- Address scanner and Unit ID device finder.
+- Address scanner and Unit ID device finder; found devices show their vendor, product and revision (FC 43).
 - Real-time charts and connection performance metrics.
+
+### Field tools
+
+- **Bus sniffer (Pro)**: listens on an RS-485 line without transmitting and decodes the RTU or ASCII traffic between other devices, with readable summaries, exception names, checksum errors, a unit ID filter and CSV export.
+- **TCP to RTU gateway (Pro)**: lets Modbus TCP masters reach RTU or ASCII devices on a serial line through this PC, with exception 0x0B for silent devices, live counters and a request log.
+- **Data logger**: records chosen registers after every poll cycle, with a trend chart and latest, min, max and average per register. Free logs up to 5 registers in memory; Pro logs any number, keeps a long history and writes a continuous CSV file.
 
 ### Operator dashboard
 
@@ -73,8 +84,11 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 ### MCP server for AI agents
 
 - Turn it on in **Settings → MCP server**: a local endpoint (`http://localhost:3360/mcp`) protected by an access token.
-- Agents can read status, profiles and registers, add registers to the Live Grid and read the traffic log.
-- Writes are off by default; when enabled, each write waits for your approval in the app.
+- Agents can read status, profiles and registers, connect and disconnect, add registers to the Live Grid and read the traffic log.
+- Diagnostics for agents: device identification (FC 43), raw requests, register scans and the Unit ID finder.
+- Agents can drive the data logger and the slave simulator (open, configure, start, read and write its memory), and with Pro the bus sniffer and the TCP gateway.
+- Writes are off by default; when enabled, each write waits for your approval in the app. The same applies to raw requests that are not plain reads and to starting the gateway. Starting a slave simulator on a serial port also asks for your approval.
+- Pro features and Free limits apply to agents as they do in the app.
 - Ready-made setup for Claude Code and a JSON config for other MCP clients are on the same page.
 
 ### AI register-map import from PDF
@@ -114,8 +128,6 @@ You can also paste an existing JSON map without any API call:
 Addresses are zero-based. Two-word values use wire byte order `ABCD`, `BADC`, `CDAB` or `DCBA`.
 
 </details>
-
-> The slave simulator supports Modbus TCP, RTU and ASCII. Modbus UDP is not currently supported.
 
 ## Install
 
