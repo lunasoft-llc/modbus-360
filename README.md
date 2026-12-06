@@ -26,7 +26,7 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 - **AI register-map import**: turn a device's PDF manual into a ready-to-use register profile with OpenAI, DeepSeek or a local model.
 - **MCP server**: let AI agents such as Claude, Cursor or VS Code work with your devices and the app's tools, with every write approved by you.
 
-<img src="modbus360-architecture.svg" alt="MODBUS 360 polls field devices as a Master, serves a simulated device to a SCADA or HMI under test, and turns PDF manuals into register profiles" width="100%" />
+<img src="modbus360-architecture.svg" alt="MODBUS 360 polls field devices as a Master, serves a simulated device to a SCADA or HMI under test, sniffs and bridges RS-485 lines, lets AI agents work through its MCP server, and turns PDF manuals into register profiles" width="100%" />
 
 ## Features
 
