@@ -6,7 +6,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/lunasoft-llc/modbus-360?style=for-the-badge&label=release&color=2563eb)](https://github.com/lunasoft-llc/modbus-360/releases/latest)
 [![Platforms](https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20macOS-555?style=for-the-badge)](https://github.com/lunasoft-llc/modbus-360/releases/latest)
-[![.NET 9](https://img.shields.io/badge/.NET%209-Avalonia-7c3aed?style=for-the-badge)](https://dotnet.microsoft.com/)
+[![.NET 11](https://img.shields.io/badge/.NET%2011-Avalonia-7c3aed?style=for-the-badge)](https://dotnet.microsoft.com/)
 
 [**Download**](https://github.com/lunasoft-llc/modbus-360/releases/latest) · [Features](#features) · [Install](#install) · [LUNASOFT](https://lunasoft.az)
 
@@ -33,7 +33,7 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 
 | | |
 |---|---|
-| Transports | Modbus TCP/IP, Modbus RTU (serial), Modbus RTU over TCP |
+| Transports | Modbus TCP/IP, Modbus RTU (serial), Modbus RTU over TCP, Modbus ASCII (serial) |
 | Connections | Saved device profiles, transport settings and live link telemetry on one page |
 | Sessions | Multiple parallel, isolated device sessions |
 | Serial | Auto COM-port discovery, baud rate, data bits, parity, stop bits, flow control |
@@ -50,7 +50,7 @@ Commissioning PLCs, energy meters, drives and RTUs usually means juggling a poll
 
 ### Slave simulator
 
-- Modbus TCP and RTU server with all four register tables.
+- Modbus TCP, RTU and ASCII server with all four register tables.
 - Per-register simulation: manual, count up, alternate, random.
 - Float32 random signals and a **three-phase power meter simulation** (voltage, current, power factor, frequency, active power and an accumulating energy counter).
 - Paste address/value columns straight from Excel.
@@ -115,7 +115,7 @@ Addresses are zero-based. Two-word values use wire byte order `ABCD`, `BADC`, `C
 
 </details>
 
-> Modbus ASCII and Modbus UDP are not currently supported.
+> The slave simulator supports Modbus TCP, RTU and ASCII. Modbus UDP is not currently supported.
 
 ## Install
 
@@ -142,7 +142,7 @@ Then Control-click the app and choose **Open**.
 
 ## Built with
 
-.NET 9 · Avalonia UI 11 · CommunityToolkit.Mvvm · FluentModbus · LiveChartsCore
+.NET 11 · Avalonia UI 11 · CommunityToolkit.Mvvm · in-house Modbus engine · LiveChartsCore
 
 This repository is the public distribution channel for MODBUS 360. Source code is maintained privately.
 
